@@ -1,0 +1,20 @@
+# Constructed and Owned by Vecêstá.co | ClauseForge | Apache 2.0
+
+<div class="bg-navy-dark p-6 rounded-xl border border-gray-700 hover:border-gray-500 transition">
+    <div class="flex justify-between items-start mb-4">
+        <div class="flex items-center space-x-3">
+            <span class="px-2 py-1 bg-gray-800 text-xs rounded uppercase font-bold text-gray-400">{{ clause.clause_type }}</span>
+            <span class="text-sm text-gray-500">{{ clause.citation_path }}</span>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold 
+            {% if clause.risk_level == 'RED' %}bg-red-900 text-red-200
+            {% elif clause.risk_level == 'AMBER' %}bg-yellow-900 text-yellow-200
+            {% else %}bg-green-900 text-green-200{% endif %}">
+            {{ clause.risk_level }}
+        </span>
+    </div>
+    <p class="text-sm mb-4 italic text-gray-300">"{{ clause.raw_text[:200] }}..."</p>
+    <div class="bg-gray-800/50 p-4 rounded text-sm text-gray-400 border-l-2 border-gray-600">
+        <strong class="text-gray-200">Analysis:</strong> {{ clause.risk_rationale }}
+    </div>
+</div>

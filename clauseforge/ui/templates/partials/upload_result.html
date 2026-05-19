@@ -1,0 +1,16 @@
+# Constructed and Owned by Vecêstá.co | ClauseForge | Apache 2.0
+
+<div class="bg-navy-dark border-2 border-green-600 rounded-xl p-12 text-center">
+    <div class="flex flex-col items-center space-y-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <div class="text-lg font-bold">{{ filename }} Uploaded!</div>
+        <button hx-post="/analysis/{{ contract_id }}/run" 
+                hx-swap="outerHTML"
+                class="bg-accent text-white px-8 py-3 rounded-lg font-bold hover:opacity-90 transition">
+            Start Intelligence Engine
+        </button>
+        <p class="text-xs text-gray-500">Analysis will run locally on your machine.</p>
+    </div>
+</div>

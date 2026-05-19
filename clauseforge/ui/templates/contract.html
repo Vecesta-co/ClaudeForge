@@ -1,0 +1,75 @@
+# Constructed and Owned by Vecêstá.co | ClauseForge | Apache 2.0
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-3xl font-bold">{{ contract.filename }}</h1>
+            <p class="text-gray-500 text-sm">Uploaded on {{ contract.uploaded_at.strftime('%Y-%m-%d') }}</p>
+        </div>
+        <div class="flex space-x-4">
+            <button class="bg-gray-700 px-4 py-2 rounded hover:bg-gray-600 transition">Export PDF</button>
+            <button class="bg-accent px-4 py-2 rounded hover:opacity-90 transition font-bold">Export JSON</button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-8">
+        <!-- Sidebar: Stats -->
+        <div class="col-span-1 space-y-6">
+            <div class="bg-navy-dark p-6 rounded-xl border border-gray-700">
+                <h3 class="text-lg font-bold mb-4">Risk Profile</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span>Overall Score</span>
+                        <span class="text-2xl font-bold text-accent">{{ "%.2f"|format(overall_risk) }}</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div class="bg-accent h-2 rounded-full" style="width: {{ overall_risk * 100 }}%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-navy-dark p-6 rounded-xl border border-gray-700">
+                <h3 class="text-lg font-bold mb-4">Obligations</h3>
+                <ul class="space-y-3">
+                    {% for ob in obligations %}
+                    <li class="border-l-2 border-accent pl-4">
+                        <div class="text-sm font-bold">{{ ob.description[:50] }}...</div>
+                        <div class="text-xs text-gray-500">Due: {{ ob.deadline or 'N/A' }}</div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content: Clauses -->
+        <div class="col-span-2 space-y-6">
+            <h2 class="text-2xl font-bold">Identified Clauses</h2>
+            <div class="space-y-4">
+                {% for clause in clauses %}
+                <div class="bg-navy-dark p-6 rounded-xl border border-gray-700 hover:border-gray-500 transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="px-2 py-1 bg-gray-800 text-xs rounded uppercase font-bold text-gray-400">{{ clause.clause_type }}</span>
+                            <span class="text-sm text-gray-500">{{ clause.citation_path }}</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold 
+                            {% if clause.risk_level == 'RED' %}bg-red-900 text-red-200
+                            {% elif clause.risk_level == 'AMBER' %}bg-yellow-900 text-yellow-200
+                            {% else %}bg-green-900 text-green-200{% endif %}">
+                            {{ clause.risk_level }}
+                        </span>
+                    </div>
+                    <p class="text-sm mb-4 italic text-gray-300">"{{ clause.raw_text[:200] }}..."</p>
+                    <div class="bg-gray-800/50 p-4 rounded text-sm text-gray-400 border-l-2 border-gray-600">
+                        <strong class="text-gray-200">Analysis:</strong> {{ clause.risk_rationale }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

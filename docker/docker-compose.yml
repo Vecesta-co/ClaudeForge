@@ -1,0 +1,20 @@
+# Constructed and Owned by Vecêstá.co | ClauseForge | Apache 2.0
+
+version: '3.8'
+
+services:
+  clauseforge-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - clauseforge-data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:////app/data/clauseforge.db
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+
+volumes:
+  clauseforge-data:

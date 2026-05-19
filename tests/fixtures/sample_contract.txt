@@ -1,0 +1,13 @@
+# Constructed and Owned by Vecêstá.co | ClauseForge | Apache 2.0
+
+NON-DISCLOSURE AGREEMENT
+
+This Non-Disclosure Agreement (the "Agreement") is entered into as of January 1, 2024, by and between Party A ("Discloser") and Party B ("Recipient").
+
+1. Confidential Information. Recipient shall keep all information strictly confidential.
+
+2. Termination. This agreement expires in 2 years.
+
+3. Governing Law. This agreement is governed by the laws of Delaware.
+
+4. Indemnity. Recipient shall indemnify Discloser for any breaches.

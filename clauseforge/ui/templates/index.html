@@ -1,0 +1,39 @@
+# Constructed and Owned by Vecêstá.co | ClauseForge | Apache 2.0
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-12">
+    <header class="text-center">
+        <h1 class="text-4xl font-bold mb-4">Analyze Your Contracts Locally</h1>
+        <p class="text-gray-400">Zero data leaves your machine. Privacy-first contract intelligence.</p>
+    </header>
+
+    <section id="upload-zone" class="bg-navy-dark border-2 border-dashed border-gray-600 rounded-xl p-12 text-center hover:border-accent transition cursor-pointer">
+        <form hx-post="/contracts/upload" hx-encoding="multipart/form-data" hx-target="#upload-zone" hx-swap="outerHTML">
+            <div class="flex flex-col items-center space-y-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                <div class="text-lg">Drag & drop your contract or <span class="text-accent font-bold">browse</span></div>
+                <input type="file" name="file" class="hidden" onchange="this.form.requestSubmit()">
+                <p class="text-xs text-gray-500">PDF, DOCX, or TXT (Max 20MB)</p>
+            </div>
+        </form>
+    </section>
+
+    <section id="recent-contracts" class="space-y-6">
+        <h2 class="text-2xl font-bold">Recent Analyses</h2>
+        <div class="grid gap-4" hx-get="/contracts/" hx-trigger="load">
+            <!-- Loading state -->
+            <div class="animate-pulse bg-navy-dark h-24 rounded-lg"></div>
+        </div>
+    </section>
+</div>
+
+<script>
+    document.getElementById('upload-zone').addEventListener('click', () => {
+        document.querySelector('input[type="file"]').click();
+    });
+</script>
+{% endblock %}

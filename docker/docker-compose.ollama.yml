@@ -1,0 +1,38 @@
+# Constructed and Owned by Vecêstá.co | ClauseForge | Apache 2.0
+
+version: '3.8'
+
+services:
+  clauseforge-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - clauseforge-data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:////app/data/clauseforge.db
+      - LLM_PROVIDER=ollama
+      - OLLAMA_BASE_URL=http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    entrypoint: /bin/sh
+    command: -c "ollama serve & sleep 10 && ollama pull mistral && wait"
+    restart: unless-stopped
+
+volumes:
+  clauseforge-data:
+  ollama-data:

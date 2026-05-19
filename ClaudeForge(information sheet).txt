@@ -1,0 +1,339 @@
+The Domain: Legal Contract Intelligence — But For Everyone Else
+
+The contract review and analysis market is one of the most lucrative and structurally broken in all of software. Here is the documented reality:
+
+Three Existing Approaches and Their Fatal Flaws:
+
+1. Enterprise CLM Platforms (Icertis, Evisort/Workday, ContractPodAi, Sirion AI)
+
+11
+ Contracts hold answers to the most critical business questions — revenue exposure, compliance risk, renewal opportunities — yet in most enterprises those answers remain buried in static documents, scattered repositories, and inconsistent formats. The real challenge isn't access to contracts; it's finding the right information inside them, quickly, accurately, and at scale. These platforms solve that problem — but only if you can afford six-figure annual contracts, multi-month implementations, and dedicated IT teams. 
+11
+ Their AI capabilities tend to be more workflow-embedded rather than insight-first, which limits flexibility in exploratory search and advanced analytics use cases. They are structurally incapable of serving anyone outside the Fortune 5000 without betraying their pricing model.
+2. AI-Assisted Review Tools (Spellbook, LawGeex, Harvey)
+
+13
+ LawGeex is optimized for repetitive contract types. If you handle diverse transactional work across multiple contract categories, the platform's narrow focus becomes limiting compared to flexible tools. 
+17
+ Spellbook requires Microsoft Word, which may limit its use for firms relying on other document platforms. These tools are API-locked, SaaS-only, and vendor-dependent — you send your confidential contracts to their servers, you pay per-seat, and when they change pricing or get acquired (Evisort → Workday), you're stranded.
+3. Open-Source Legal Tools (Free Law Project, Open Source Legal, Accord Project)
+
+3
+ The tools for understanding, comparing, and analyzing contracts have remained locked behind commercial paywalls, inaccessible to the people most affected by their contents. The open-source response exists but is fragmented: 
+4
+ Juriscraper is a data-gathering library for collecting legal opinions from the American court system, while 
+15
+ the Accord Project is a non-profit initiative developing tools specifically for smart legal contracts. These are infrastructure primitives — parsers, scrapers, schema standards. **There is no open-source, privacy-first, self-hostable, LLM-powered contract intelligence layer that a solo developer, a freelancer, a non-profit, or a small firm can actually run end-to-end without sending a single byte to a paid API or corporate SaaS.**
+The Structural Loophole:
+
+5
+ The acceptance of AI among lawyers has risen from 19% in 2023 to 79% in 2024, showing how quickly the industry is adopting this technology. But adoption is being captured almost entirely by cloud-locked vendors. Meanwhile: 
+8
+ 54% of law firm respondents said that security concerns were a barrier to tech adoption, and 
+8
+ budgets were a concern for 46% of law firm respondents.
+The gap: A fully local, LLM-powered, privacy-preserving contract intelligence pipeline — open-source, self-hostable, with zero mandatory cloud dependency — targeting the 99% that enterprise CLM will never reach. No existing open-source project combines: local LLM inference, structured clause extraction, obligation tracking, multi-party negotiation simulation, and a usable UI, in a single deployable stack.
+
+5
+ AI-generated errors or "hallucinations" are still a problem, and some lawyers are facing disciplinary action for filing inaccurate AI-generated briefs. The remix addresses this with a **grounded, citation-first design** — every insight is traced to the exact clause and line that generated it, making hallucination auditable and correctable.
+The Sacred Remix Rule Applied:
+
+"A great idea is not a new idea; it is an old idea with a few but very important changes."
+
+Old idea: Contract analysis AI. Three structural injections that make it uncopable by incumbents:
+
+Fully local-first inference — runs on Ollama/llama.cpp with open-weight models (Mistral, Qwen2.5, Phi-3). No API key required, no data leaves the machine. Corporations cannot replicate this without destroying their SaaS revenue model.
+Clause-grounded citation layer — every extracted risk, obligation, and date is JSON-linked to its exact source clause, enabling verifiable, auditable outputs. This is the anti-hallucination architecture enterprise tools structurally avoid (it slows their UX pipeline).
+Negotiation-simulation mode — an open-source "counterparty agent" that argues the other side of the contract, surfacing hidden asymmetries before signing. No commercial tool offers this because it requires the vendor to take a legal position, which creates liability. An open-source tool can.
+TARGET AUDIENCE
+Tribe 1: Solo Lawyers & Small Firms (Primary) Pain: They face the same contract volumes as large firms but have $0 CLM budgets. 
+13
+Many legal teams are drowning in routine contract work. The bottleneck isn't a lack of talent — it's the outdated tools and methods that no longer meet today's contract volumes and client timelines. They will become evangelists because this tool is the first one built at their scale, not scaled down from enterprise.
+
+Tribe 2: Freelancers, Contractors, and Gig Workers Pain: They sign contracts they don't fully understand — NDAs, IP-assignment clauses, non-competes — with no access to legal review. 
+3
+Contracts govern nearly every meaningful transaction in modern life: employment terms, rental agreements, insurance policies, software licenses — documents that determine who owes what to whom. Yet the tools for understanding and analyzing them have remained locked behind commercial paywalls, inaccessible to the people most affected by their contents. These users become the loudest community advocates because the tool literally protects their livelihoods.
+
+Tribe 3: Privacy-Conscious Developers & Legal Engineers Pain: They want to build legal tooling but have no clean, extensible, local-first foundation to build on. The open-source primitives (Juriscraper, eyecite) are domain-specific and don't compose. They evangelize by forking, extending, and starring the repo — GitHub growth flywheel.
+
+Tribe 4: Non-Profits, NGOs, and Public Interest Law Organizations Pain: Maximum need, zero budget. They need contract intelligence for grant agreements, donor terms, and employment contracts. They become institutional advocates and media amplifiers.
+
+Tribe 5: Legal Researchers and LLM Benchmarkers Pain: 
+1
+The Massive Legal Embedding Benchmark (MLEB) and the CUAD Contract Understanding Atticus Dataset are key benchmarks for legal text models. Researchers need a reproducible, open pipeline to run and extend these benchmarks. This repo becomes their reference implementation.
+
+THE REPOSITORY IDEA
+Repository Name: clauseforge GitHub URL: github.com/vecesta-co/clauseforge Tagline: "Read every contract. Trust every clause. Own every insight." One-Line Description: A fully local, privacy-first, LLM-powered contract intelligence engine — clause extraction, obligation tracking, risk scoring, and negotiation simulation — with zero mandatory cloud dependency.
+
+Core Functionality:
+
+📄 Ingest — DOCX, PDF, plain text, HTML contract upload via CLI or web UI
+🔍 Extract — Structured JSON extraction of clauses (indemnity, liability caps, auto-renewal, termination, IP assignment, jurisdiction, force majeure, payment terms)
+⚠️ Score — Per-clause risk scoring (Red / Amber / Green) with grounded citation to exact source text (anti-hallucination layer)
+📅 Track — Obligation and deadline tracker exported to iCal / JSON / Markdown
+🤝 Simulate — Counterparty negotiation agent that argues the other side, surfaces asymmetries
+🌐 UI — Lightweight web interface (FastAPI + HTMX) for non-technical users
+🔌 API — REST API for integration into other developer tools and pipelines
+🧠 Models — Ships with Ollama model configs for Mistral-7B-Instruct, Qwen2.5-7B, Phi-3-Mini; OpenAI/Anthropic API adapters are opt-in, never required
+Why It Is Uncompeteable: Corporate CLM platforms cannot go fully local without destroying their SaaS billing model. They cannot open-source their clause extraction logic without commoditizing themselves. They cannot ship a counterparty simulation agent without creating legal liability. ClauseForge structurally lives in the gap that corporate incentives make permanently uninhabitable.
+
+"Constructed and Owned by Vecêstá.co" Every source file, README, and license in this repository carries this attribution. ClauseForge is the work of one builder who chose radical openness over corporate capture.
+
+HIGH-LEVEL ARCHITECTURE & TECH STACK
+ASCII Component Diagram
+text
+
+┌─────────────────────────────────────────────────────────────────┐
+│                        ClauseForge Stack                        │
+│                  Constructed and Owned by Vecêstá.co            │
+└─────────────────────────────────────────────────────────────────┘
+
+  ┌──────────────┐     ┌──────────────┐     ┌──────────────────┐
+  │   Web UI     │     │   REST API   │     │   CLI Interface  │
+  │ (HTMX+Jinja) │     │  (FastAPI)   │     │    (Typer)       │
+  └──────┬───────┘     └──────┬───────┘     └────────┬─────────┘
+         │                    │                       │
+         └────────────────────┼───────────────────────┘
+                              │
+                    ┌─────────▼──────────┐
+                    │   Core Orchestrator │
+                    │  (clauseforge.core) │
+                    └─────────┬──────────┘
+                              │
+          ┌───────────────────┼───────────────────┐
+          │                   │                   │
+  ┌───────▼───────┐  ┌────────▼───────┐  ┌───────▼────────┐
+  │  Ingestion    │  │  Extraction    │  │  Negotiation   │
+  │  Engine       │  │  Engine        │  │  Simulator     │
+  │               │  │                │  │                │
+  │ - PDF (pymupdf│  │ - Clause ID    │  │ - Counterparty │
+  │ - DOCX        │  │ - Risk Scoring │  │   Agent        │
+  │ - HTML/TXT    │  │ - Citation Map │  │ - Asymmetry    │
+  │ - OCR fallback│  │ - Obligation   │  │   Detector     │
+  └───────┬───────┘  │   Tracker      │  └───────┬────────┘
+          │          └────────┬───────┘          │
+          │                   │                   │
+          └───────────────────┼───────────────────┘
+                              │
+                    ┌─────────▼──────────┐
+                    │   LLM Adapter Layer │
+                    │  (Provider Agnostic)│
+                    └─────────┬──────────┘
+                              │
+          ┌───────────────────┼──────────────────┐
+          │                   │                  │
+  ┌───────▼──────┐   ┌────────▼──────┐  ┌───────▼──────┐
+  │    Ollama    │   │  OpenAI API   │  │ Anthropic API │
+  │  (Default)   │   │  (opt-in)     │  │  (opt-in)     │
+  │ Mistral-7B   │   │               │  │               │
+  │ Qwen2.5-7B   │   │               │  │               │
+  │ Phi-3-Mini   │   │               │  │               │
+  └──────────────┘   └───────────────┘  └───────────────┘
+
+                    ┌─────────────────────┐
+                    │    Storage Layer     │
+                    │  SQLite (default)   │
+                    │  PostgreSQL (opt-in)│
+                    │  JSON file exports  │
+                    │  iCal exports       │
+                    └─────────────────────┘
+Tech Stack Table
+Layer	Technology	Rationale
+Language	Python 3.11+	Widest legal-NLP ecosystem, LLM tooling
+Web Framework	FastAPI + Uvicorn	Async, typed, self-documenting API
+Frontend	HTMX + Jinja2 + TailwindCSS	No JS framework needed; hypermedia-first
+CLI	Typer	Pythonic, auto-help, composable
+LLM (local)	Ollama + llama-cpp-python	Zero-cost local inference
+LLM (cloud opt-in)	openai / anthropic SDK	Adapters, never required
+PDF Parsing	pymupdf (fitz)	Industry best for legal PDFs
+DOCX Parsing	python-docx	Native Word support
+OCR Fallback	tesseract-ocr via pytesseract	Scanned document support
+Structured Output	Pydantic v2	Schema-validated clause JSON
+Database	SQLite (Peewee ORM) / PostgreSQL	Lightweight default, scalable opt-in
+Calendar Export	icalendar	Obligation deadline tracking
+Testing	pytest + pytest-asyncio	Full async test suite
+Linting/Formatting	ruff + black	Modern Python toolchain
+Containerization	Docker + Docker Compose	One-command deploy
+CI/CD	GitHub Actions	Automated test + release pipeline
+Documentation	MkDocs Material	Beautiful, searchable docs
+Directory Structure
+text
+
+clauseforge/
+│
+├── .github/
+│   ├── workflows/
+│   │   ├── ci.yml                    # Test + lint on push
+│   │   └── release.yml               # PyPI + Docker publish
+│   └── PULL_REQUEST_TEMPLATE.md
+│
+├── clauseforge/                      # Main package
+│   ├── __init__.py                   # "Constructed and Owned by Vecêstá.co"
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── orchestrator.py           # Pipeline coordinator
+│   │   └── config.py                 # Settings (pydantic-settings)
+│   │
+│   ├── ingestion/
+│   │   ├── __init__.py
+│   │   ├── pdf_reader.py             # pymupdf ingestion
+│   │   ├── docx_reader.py            # python-docx ingestion
+│   │   ├── text_reader.py            # plain text + HTML
+│   │   └── ocr_reader.py             # tesseract fallback
+│   │
+│   ├── extraction/
+│   │   ├── __init__.py
+│   │   ├── clause_extractor.py       # LLM-powered clause ID
+│   │   ├── risk_scorer.py            # RAG / Green / Amber / Red
+│   │   ├── citation_mapper.py        # Source-grounded citations
+│   │   ├── obligation_tracker.py     # Deadline + obligation extraction
+│   │   └── schemas.py                # Pydantic clause schemas
+│   │
+│   ├── negotiation/
+│   │   ├── __init__.py
+│   │   ├── counterparty_agent.py     # "Other side" simulation
+│   │   └── asymmetry_detector.py     # Power imbalance scoring
+│   │
+│   ├── llm/
+│   │   ├── __init__.py
+│   │   ├── adapter.py                # Provider-agnostic interface
+│   │   ├── ollama_provider.py        # Local inference
+│   │   ├── openai_provider.py        # Cloud opt-in
+│   │   └── anthropic_provider.py     # Cloud opt-in
+│   │
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── main.py                   # FastAPI app
+│   │   ├── routes/
+│   │   │   ├── contracts.py
+│   │   │   ├── analysis.py
+│   │   │   └── export.py
+│   │   └── middleware.py
+│   │
+│   ├── ui/
+│   │   ├── templates/                # Jinja2 HTML templates
+│   │   └── static/                   # TailwindCSS + HTMX
+│   │
+│   ├── cli/
+│   │   ├── __init__.py
+│   │   └── main.py                   # Typer CLI entrypoint
+│   │
+│   ├── storage/
+│   │   ├── __init__.py
+│   │   ├── models.py                 # Peewee ORM models
+│   │   └── migrations/
+│   │
+│   └── export/
+│       ├── __init__.py
+│       ├── json_exporter.py
+│       ├── markdown_exporter.py
+│       └── ical_exporter.py
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── fixtures/                     # Sample contracts (public domain)
+│   └── conftest.py
+│
+├── docs/
+│   ├── index.md
+│   ├── quickstart.md
+│   ├── architecture.md
+│   ├── api-reference.md
+│   └── contributing.md
+│
+├── docker/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   └── docker-compose.ollama.yml     # With bundled Ollama service
+│
+├── ollama-models/
+│   └── modelfiles/                   # Optimized Modelfiles per use case
+│
+├── scripts/
+│   ├── setup_dev.sh
+│   └── pull_models.sh                # One-command model download
+│
+├── LICENSE                           # Apache 2.0 — "Constructed and Owned by Vecêstá.co"
+├── README.md                         # Full attribution header
+├── pyproject.toml
+├── ruff.toml
+└── mkdocs.yml
+
+Competitor Comparison Table
+Feature	ClauseForge	Spellbook	Evisort/Workday	Accord Project	Free Law Project
+Fully local inference	✅	❌	❌	❌	❌
+Zero data leaves machine	✅	❌	❌	Partial	✅
+Open source	✅	❌	❌	✅	✅
+Self-hostable UI	✅	❌	❌	❌	Partial
+No per-seat pricing	✅	❌	❌	✅	✅
+Counterparty simulation	✅	❌	❌	❌	❌
+Citation-grounded outputs	✅	Partial	Partial	N/A	N/A
+Obligation calendar export	✅	❌	✅	❌	❌
+Multi-model support	✅	❌ (GPT-4 only)	❌	N/A	N/A
+REST API	✅	Partial	✅	✅	✅
+Suitable for solo/SMB	✅	Partial	❌	Dev only	Dev only
+Requires Word	❌	✅ Required	❌	❌	❌
+Price for 10 users	$0	~$4,000/yr	~$50,000+/yr	$0	$0
+IDENTITY REINFORCEMENT
+How ClauseForge Elevates Vecêstá.co
+Every time a developer, lawyer, or journalist writes about "open-source contract AI," ClauseForge is the only name with a complete, deployable answer. The attribution architecture works on three levels:
+
+Technical credibility: A single developer who shipped a local LLM inference pipeline, a clause grounding system, and a negotiation simulation agent is demonstrably operating at a level most funded startups haven't reached.
+
+Moral authority: By choosing open-source + privacy-first + zero-cost, Vecêstá.co publicly positions against the extractive pricing of enterprise legal tech. This is a values statement that resonates with the developer community, non-profits, and legal aid organizations — all highly vocal and connected groups.
+
+Citation gravity: As researchers use ClauseForge to run CUAD benchmarks, they will cite the repository. As legal engineers fork and extend it, they reference the origin. "Constructed and Owned by Vecêstá.co" becomes a persistent metadata tag in the ecosystem.
+
+Exact README Opening
+Markdown
+
+# ClauseForge
+
+> **Read every contract. Trust every clause. Own every insight.**
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
+[![Built with Ollama](https://img.shields.io/badge/inference-Ollama-orange.svg)](https://ollama.ai)
+
+**Constructed and Owned by Vecêstá.co**
+*The open-source contract intelligence engine. Fully local. Privacy-first. Free forever.*
+
+ClauseForge is the only open-source, self-hostable contract intelligence pipeline
+that combines local LLM inference, citation-grounded clause extraction, obligation
+tracking, and counterparty negotiation simulation — with zero mandatory cloud
+dependency.
+
+No API keys required. No data leaves your machine. No per-seat pricing. Ever.
+
+---
+License Preamble (Apache 2.0 Header)
+text
+
+ClauseForge — Open-Source Contract Intelligence Engine
+Constructed and Owned by Vecêstá.co
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+This software is provided with the belief that legal intelligence
+should be universally accessible, verifiable, and privately owned
+by the people who use it — not the corporations that sell it.
+Source File Header (every .py file)
+Python
+
+# =============================================================================
+# ClauseForge — Open-Source Contract Intelligence Engine
+# Constructed and Owned by Vecêstá.co
+# Licensed under the Apache License, Version 2.0
+# =============================================================================
+Visual Style Guidelines
+Primary color: #1A1A2E (deep navy — authority, precision)
+Accent color: #E94560 (signal red — risk, urgency, action)
+Safe color: #16C79A (teal green — safe clauses)
+Warning color: #F5A623 (amber — review needed)
+Font: Inter (UI), JetBrains Mono (code, clause text)
+Logo concept: A stylized forge anvil with a document silhouette — "the place where raw contract language gets hammered into clarity"

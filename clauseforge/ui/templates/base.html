@@ -1,0 +1,45 @@
+# Constructed and Owned by Vecêstá.co | ClauseForge | Apache 2.0
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClauseForge | Contract Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.5"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #1A1A2E; color: #E0E0E0; }
+        .mono { font-family: 'JetBrains+Mono', monospace; }
+        .bg-navy-dark { background-color: #16213E; }
+        .text-accent { color: #E94560; }
+        .bg-accent { background-color: #E94560; }
+        .border-accent { border-color: #E94560; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <nav class="bg-navy-dark border-b border-gray-700 p-4 shadow-xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-bold text-accent">ClauseForge</span>
+                <span class="text-xs text-gray-500 pt-1">by Vecêstá.co</span>
+            </div>
+            <div class="space-x-6 text-sm font-semibold">
+                <a href="/" class="hover:text-accent transition">Dashboard</a>
+                <a href="/docs" class="hover:text-accent transition">API Docs</a>
+                <a href="https://github.com/vecesta-co/clauseforge" class="hover:text-accent transition">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-navy-dark border-t border-gray-700 p-6 mt-12 text-center text-sm text-gray-500">
+        <p>Constructed and Owned by Vecêstá.co</p>
+        <p class="mt-1">Read every contract. Trust every clause. Own every insight.</p>
+    </footer>
+</body>
+</html>
